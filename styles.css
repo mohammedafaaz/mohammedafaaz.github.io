@@ -1,34 +1,34 @@
-position:absolute;
-  left:-22px;
-  top:5px;
-  width:9px;
-  height:9px;
-  box-sizing:border-box;
-  border:2px solid var(--accent);
-  border-radius:50%;
-  background:var(--page);
-  box-shadow:0 0 0 3px var(--page);
+.experience-records.organization-timeline .role-timeline > .role-item{
+    display:grid !important;
+    grid-template-columns:max-content minmax(0,1fr) !important;
+    align-items:baseline;
+    column-gap:10px !important;
+    row-gap:0 !important;
+    padding:0 0 11px !important;
+  }
+  .experience-records.organization-timeline .role-timeline .timeline-date{
+    display:block;
+    margin:0 !important;
+    white-space:nowrap;
+    font-size:.7rem !important;
+    line-height:1.45;
+  }
+  .experience-records.organization-timeline .role-timeline .role-item h4{
+    display:block;
+    min-width:0;
+    font-size:.88rem !important;
+    line-height:1.35 !important;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+  .experience-records.organization-timeline .role-timeline .role-item.current h4::after{
+    margin-left:5px;
+    font-size:.52rem;
+  }
 }
-.experience-records.organization-timeline .role-timeline .role-item.current .role-dot{
-  background:var(--accent);
-}
-.experience-records.organization-timeline .role-timeline .timeline-date{
-  display:block;
-  margin:0 0 3px;
-  color:var(--accent);
-  font:400 .76rem/1.5 var(--mono);
-  letter-spacing:.035em;
-}
-.experience-records.organization-timeline .role-timeline .role-item h4{
-  display:block;
-  margin:0;
-  font-size:.98rem;
-  font-weight:600;
-  line-height:1.45;
-}
-@media(max-width:680px){
-  .experience-records.organization-timeline .role-timeline{padding-left:20px}
-  .experience-records.organization-timeline .role-timeline .role-dot{left:-20px}
-  .experience-records.organization-timeline .role-timeline > .role-item{padding-bottom:16px}
-  .experience-records.organization-timeline .role-timeline .role-item h4{font-size:.92rem}
+@media (max-width:380px){
+  .experience-records.organization-timeline > .organization-item{grid-template-columns:48px minmax(0,1fr) !important;column-gap:10px !important}
+  .experience-records.organization-timeline > .organization-item > .experience-logo{width:48px !important;height:48px !important}
+  .experience-records.organization-timeline .role-timeline > .role-item{grid-template-columns:1fr !important;row-gap:1px !important}
+  .experience-records.organization-timeline .role-timeline .role-item h4{font-size:.9rem !important}
 }
