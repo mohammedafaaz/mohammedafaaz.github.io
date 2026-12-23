@@ -574,3 +574,12 @@ nav.flowing a{z-index:1}
 
 html:has(.target-cursor) dialog[open]::backdrop{cursor:inherit}
 
+/* Organization logos in the existing Leadership & Experience section. */
+.experience-records li{align-items:center;gap:16px}
+.experience-records li>div{flex:1;min-width:0}
+.experience-records li p+p{margin-top:7px}
+.experience-logo{display:block;width:78px;height:78px;flex:0 0 78px;object-fit:contain;padding:4px;border-radius:8px;background:#fff}
+@media(max-width:680px){
+  .experience-records li{gap:12px}
+  .experience-logo{width:62px;height:62px;flex-basis:62px}
+}
