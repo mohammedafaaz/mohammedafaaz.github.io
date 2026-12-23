@@ -583,3 +583,259 @@ html:has(.target-cursor) dialog[open]::backdrop{cursor:inherit}
   .experience-records li{gap:12px}
   .experience-logo{width:62px;height:62px;flex-basis:62px}
 }
+
+
+/* Leadership experience: vertical timeline, retaining the portfolio's existing visual language. */
+.experience-records{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  margin:0;
+  padding:8px 0 0;
+  list-style:none;
+}
+.experience-records::before{
+  content:"";
+  position:absolute;
+  left:38px;
+  top:20px;
+  bottom:44px;
+  width:1px;
+  background:var(--rule);
+}
+.experience-records li{
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  gap:22px;
+  min-width:0;
+  padding:17px 0 30px;
+  border:0;
+}
+.experience-records li:last-child{padding-bottom:0}
+.experience-records li::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  left:33px;
+  top:48px;
+  width:11px;
+  height:11px;
+  border:2px solid var(--accent);
+  border-radius:50%;
+  background:var(--page);
+  box-shadow:0 0 0 5px var(--page);
+}
+.experience-records .experience-logo{
+  position:relative;
+  z-index:2;
+  width:78px;
+  height:78px;
+  flex:0 0 78px;
+  object-fit:contain;
+  padding:5px;
+  border:1px solid var(--rule);
+  border-radius:9px;
+  background:#fff;
+}
+.experience-records li>div{flex:1;min-width:0;padding-top:2px}
+.experience-records li h3{margin:0 0 9px}
+.experience-records li p{margin-top:6px;line-height:1.5}
+.experience-records li p strong{color:var(--ink)}
+.experience-records .current h3::after{
+  content:"CURRENT";
+  display:inline-block;
+  margin-left:9px;
+  padding:3px 7px;
+  border:1px solid var(--accent);
+  border-radius:3px;
+  color:var(--accent);
+  font:500 .61rem/1.3 var(--mono);
+  letter-spacing:.06em;
+  vertical-align:middle;
+}
+@media(max-width:680px){
+  .experience-records::before{left:29px}
+  .experience-records li{gap:15px;padding:14px 0 25px}
+  .experience-records li::before{left:24px;top:43px;width:10px;height:10px}
+  .experience-records .experience-logo{width:60px;height:60px;flex-basis:60px;padding:4px}
+  .experience-records li h3{font-size:1.05rem;line-height:1.35}
+  .experience-records .current h3::after{margin:5px 0 0;display:table}
+}
+
+
+/* Leadership timeline — preserves the existing portfolio visual system */
+.experience-records.timeline{
+  display:block;
+  position:relative;
+  padding:4px 0 0 25px;
+  margin:0;
+}
+.experience-records.timeline::before{
+  content:"";
+  position:absolute;
+  left:7px;
+  top:15px;
+  bottom:27px;
+  width:1px;
+  background:linear-gradient(to bottom,var(--accent),var(--rule) 88%);
+}
+.experience-records.timeline .timeline-item{
+  position:relative;
+  display:grid;
+  grid-template-columns:66px minmax(0,1fr);
+  align-items:center;
+  gap:16px;
+  padding:19px 0 22px;
+  border-top:1px solid var(--rule);
+}
+.experience-records.timeline .timeline-item:first-child{border-top:0;padding-top:8px}
+.experience-records.timeline .timeline-marker{
+  position:absolute;
+  left:-23px;
+  top:31px;
+  width:13px;
+  height:13px;
+  border:2px solid var(--accent);
+  border-radius:50%;
+  background:var(--page);
+  box-shadow:0 0 0 4px var(--page);
+}
+.experience-records.timeline .current .timeline-marker{
+  background:var(--accent);
+  box-shadow:0 0 0 4px var(--page),0 0 0 6px color-mix(in srgb,var(--accent) 22%,transparent);
+}
+.experience-records.timeline .experience-logo{
+  width:66px;
+  height:66px;
+  flex:none;
+  object-fit:contain;
+  border-radius:9px;
+  background:#fff;
+  padding:5px;
+  border:1px solid var(--rule);
+}
+.experience-records.timeline .timeline-copy{min-width:0}
+.experience-records.timeline .timeline-date{
+  display:inline-block;
+  margin-bottom:5px;
+  color:var(--accent);
+  font:400 .78rem/1.5 var(--mono);
+  letter-spacing:.035em;
+}
+.experience-records.timeline .timeline-copy h3{font-size:clamp(1.08rem,1.35vw,1.28rem)}
+.experience-records.timeline .timeline-copy p{margin-top:4px;color:var(--body);font-size:.93rem;line-height:1.45}
+@media(max-width:680px){
+  .experience-records.timeline{padding-left:22px}
+  .experience-records.timeline .timeline-item{grid-template-columns:54px minmax(0,1fr);gap:12px;padding-block:17px}
+  .experience-records.timeline .timeline-marker{left:-20px;top:28px;width:11px;height:11px}
+  .experience-records.timeline .experience-logo{width:54px;height:54px;padding:4px}
+  .experience-records.timeline .timeline-copy h3{font-size:1.08rem}
+  .experience-records.timeline .timeline-copy p{font-size:.86rem}
+}
+
+
+/* Two organization timelines: one logo per organization, multiple role milestones. */
+.experience-records.organization-timeline{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  padding:5px 0 0;
+  margin:0;
+}
+.experience-records.organization-timeline::before{display:none}
+.experience-records.organization-timeline>.organization-item{
+  display:grid;
+  grid-template-columns:78px minmax(0,1fr);
+  align-items:start;
+  gap:18px;
+  position:relative;
+  padding:17px 0 24px;
+  border:0;
+}
+.experience-records.organization-timeline>.organization-item+.organization-item{
+  border-top:1px solid var(--rule);
+  padding-top:24px;
+}
+.experience-records.organization-timeline>.organization-item::before{display:none}
+.experience-records.organization-timeline>.organization-item>.experience-logo{
+  position:relative;
+  z-index:1;
+  width:78px;
+  height:78px;
+  flex:none;
+  object-fit:contain;
+  padding:5px;
+  border:1px solid var(--rule);
+  border-radius:9px;
+  background:#fff;
+}
+.organization-content{min-width:0;padding-top:2px}
+.organization-name{margin:0 0 15px;font-size:1.08rem;line-height:1.4}
+.role-timeline{
+  list-style:none;
+  position:relative;
+  margin:0;
+  padding:0 0 0 19px;
+}
+.role-timeline::before{
+  content:"";
+  position:absolute;
+  left:4px;
+  top:7px;
+  bottom:12px;
+  width:1px;
+  background:var(--rule);
+}
+.role-item{
+  position:relative;
+  display:block;
+  padding:0 0 17px;
+  border:0;
+}
+.role-item:last-child{padding-bottom:0}
+.role-item::before{display:none}
+.role-dot{
+  position:absolute;
+  left:-19px;
+  top:5px;
+  width:9px;
+  height:9px;
+  border:2px solid var(--accent);
+  border-radius:50%;
+  background:var(--page);
+  box-shadow:0 0 0 3px var(--page);
+}
+.role-item.current .role-dot{background:var(--accent)}
+.role-item .timeline-date{
+  display:block;
+  margin:0 0 3px;
+  color:var(--accent);
+  font:400 .76rem/1.5 var(--mono);
+  letter-spacing:.035em;
+}
+.role-item h4{margin:0;font-size:.98rem;font-weight:600;line-height:1.45}
+.role-item.current h4::after{
+  content:"CURRENT";
+  display:inline-block;
+  margin-left:8px;
+  padding:2px 6px;
+  border:1px solid var(--accent);
+  border-radius:3px;
+  color:var(--accent);
+  font:500 .58rem/1.4 var(--mono);
+  letter-spacing:.06em;
+  vertical-align:middle;
+}
+@media(max-width:680px){
+  .experience-records.organization-timeline>.organization-item{
+    grid-template-columns:60px minmax(0,1fr);
+    gap:13px;
+    padding:15px 0 21px;
+  }
+  .experience-records.organization-timeline>.organization-item+.organization-item{padding-top:21px}
+  .experience-records.organization-timeline>.organization-item>.experience-logo{width:60px;height:60px;padding:4px}
+  .organization-name{font-size:1rem;margin-bottom:12px}
+  .role-item h4{font-size:.92rem}
+}
