@@ -399,49 +399,117 @@ links.forEach((link,index)=>link.addEventListener('click',event=>{
 }));
 addEventListener('resize',()=>{if(flowFrame) stopFlow()});
 
-// Heading flicker. Replay on entry and on a new scroll gesture,
-// without restarting an unfinished animation on every wheel or touch event.
-if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const visible = new Set();
-  const running = new Map();
-  function flicker(el) {
-    if (motion.matches || running.has(el)) return;
-    // Short cuts separated by steady holds, confined to the headings.
-    const effect = el.animate([
-      {opacity:1,offset:0}, {opacity:1,offset:.16},
-      {opacity:.22,offset:.20}, {opacity:.22,offset:.26},
-      {opacity:1,offset:.30}, {opacity:1,offset:.53},
-      {opacity:.36,offset:.56}, {opacity:.36,offset:.62},
-      {opacity:1,offset:.67}, {opacity:1,offset:1}
-    ], {duration:940, easing:'linear'});
-    running.set(el,effect);
-    effect.onfinish = () => running.delete(el);
-  }
-  function reset(el) {
-    running.get(el)?.cancel();
-    running.delete(el);
-  }
-  const watcher = new IntersectionObserver(entries => {
-    for (const {target,isIntersecting} of entries) {
-      if (isIntersecting) {
-        visible.add(target);
-        flicker(target);
-      } else {
-        visible.delete(target);
-        reset(target);
+// React Bits FadeContent (mist), adapted to the native DOM and animation clock.
+if ('IntersectionObserver' in window && 'SVGFEColorMatrixElement' in window) {
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const LEVELS = Array.from({ length: 33 }, (_, i) => 1 / (1 + Math.exp(-10.8 * (i / 32 - 0.5))));
+
+  let maskCount = 0;
+
+  const clamp01 = value => Math.min(Math.max(value, 0), 1);
+
+  const smoothstep = (from, to, value) => {
+    const t = clamp01((value - from) / (to - from));
+    return t * t * (3 - 2 * t);
+  };
+
+  const createMist = target => {
+    const box = target.getBoundingClientRect();
+    const size = Math.sqrt(Math.max(box.width * box.height, 1));
+    const frequency = Math.min(Math.max(4 / size, 0.004), 0.02);
+    const edge = 0.35;
+    const node = (name, attrs, parent) => {
+      const child = document.createElementNS(SVG_NS, name);
+      Object.entries(attrs).forEach(([key, value]) => child.setAttribute(key, String(value)));
+      parent.appendChild(child);
+      return child;
+    };
+    const svg = node('svg', { width: 0, height: 0, 'aria-hidden': 'true' }, document.body);
+    svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+    const id = `fade-content-mask-${(maskCount += 1)}`;
+    const filter = node(
+      'filter',
+      { id, x: '-10%', y: '-10%', width: '120%', height: '120%', 'color-interpolation-filters': 'sRGB' },
+      svg
+    );
+    node(
+      'feTurbulence',
+      {
+        type: 'fractalNoise',
+        baseFrequency: frequency,
+        numOctaves: 3,
+        seed: Math.floor(Math.random() * 1000),
+        result: 'noise'
+      },
+      filter
+    );
+    node(
+      'feColorMatrix',
+      { in: 'noise', type: 'matrix', values: '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.43 0 0 0 -0.21' },
+      filter
+    );
+    const curve = node('feFuncA', { type: 'table' }, node('feComponentTransfer', { result: 'mask' }, filter));
+    node('feComposite', { in: 'SourceGraphic', in2: 'mask', operator: 'in' }, filter);
+
+    const url = `url(#${id})`;
+    return {
+      draw(progress) {
+        const front = progress * (1 + 2 * edge) - edge;
+        curve.setAttribute('tableValues', LEVELS.map(level =>
+          (1 - smoothstep(front - edge, front + edge, level)).toFixed(3)
+        ).join(' '));
+        target.style.filter = `${url} blur(${(10 * (1 - progress)).toFixed(2)}px)`;
+      },
+      remove() {
+        svg.remove();
+        target.style.filter = '';
       }
+    };
+  };
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const running = new Map();
+  function finish(target) {
+    const effect = running.get(target);
+    if (!effect) return;
+    cancelAnimationFrame(effect.frame);
+    effect.remove();
+    running.delete(target);
+  }
+
+  const watcher = new IntersectionObserver(entries => {
+    let stagger = 0;
+    for (const {target, isIntersecting, intersectionRatio:entryRatio, boundingClientRect} of entries) {
+      if ((!isIntersecting || entryRatio < 0.1) && boundingClientRect.bottom > 0) continue;
+      watcher.unobserve(target);
+      target.style.opacity = '';
+      if (!isIntersecting || motion.matches) continue;
+      const effect = createMist(target);
+      running.set(target, effect);
+      const start = performance.now() + stagger++ * 100;
+      function tick(now) {
+        const t = clamp01((now - start) / 1800);
+        if (t >= 1) return finish(target);
+        effect.draw(1 - (1 - t) ** 3); // power2.out
+        effect.frame = requestAnimationFrame(tick);
+      }
+      tick(performance.now());
     }
-  });
-  document.querySelectorAll('.section-header h2,.paired h2 mark,.contact h2')
-    .forEach(el => watcher.observe(el));
-  let lastScroll = -Infinity;
-  addEventListener('scroll', () => {
-    const now = performance.now();
-    if (now - lastScroll > 200) visible.forEach(flicker);
-    lastScroll = now;
-  }, {passive:true});
-  motion.addEventListener('change', () => {
-    if (motion.matches) visible.forEach(reset);
-  });
+  }, {threshold:0.1});
+
+  const headings = document.querySelectorAll('.section-header h2,.paired h2 mark,.contact h2');
+  if (!motion.matches) {
+    headings.forEach(el => {
+      el.style.opacity = '0';
+      watcher.observe(el);
+    });
+    motion.addEventListener('change', () => {
+      watcher.disconnect();
+      headings.forEach(el => {
+        el.style.opacity = '';
+        finish(el);
+      });
+    }, {once:true});
+  }
 }
