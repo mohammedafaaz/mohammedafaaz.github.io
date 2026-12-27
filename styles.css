@@ -312,18 +312,9 @@ dialog[open]{animation:open .24s ease-out}
 }
 
 /* Portrait spread */
-/* A single landscape photograph spans the hero at its natural aspect ratio. */
-.cover{overflow:hidden;isolation:isolate;position:relative;background:var(--page)}
-.cover::before{
- content:"";position:absolute;inset:0;z-index:-1;
- background:url("outdoor-scene.webp") center/cover no-repeat;
- opacity:.72
-}
-.cover::after{
- content:"";position:absolute;inset:0;z-index:-1;
- background:linear-gradient(transparent 32%,color-mix(in srgb,var(--page) 76%,transparent))
-}
-:root[data-theme=light] .cover::before{opacity:.56}
+.cover{overflow:hidden;isolation:isolate;position:relative;background:radial-gradient(ellipse at 50% 62%,#46433e,transparent 57%)}
+:root[data-theme=light] .cover{background:radial-gradient(ellipse at 50% 62%,#dad6cf,transparent 62%)}
+.cover:before{content:"";position:absolute;inset:0;background:url(grain.svg);opacity:.09;pointer-events:none}
 .spread{width:min(100%,1660px);margin:auto;position:relative;container-type:inline-size;height:clamp(max(580px,min(49vw,814px)),calc(100svh - var(--bar)),min(70vw,1020px))}
 .cover h1{position:absolute;inset:2% 2% auto;height:57%;color:var(--text);pointer-events:none}
 .autograph{width:100%;height:100%}
@@ -335,23 +326,8 @@ dialog[open]{animation:open .24s ease-out}
  .autograph path:nth-child(4){animation-delay:1.74s;animation-duration:1.32s}
  .autograph path:nth-child(5){animation-delay:3.02s;animation-duration:.58s}
 }
-/* The square cutout supplies the complete jacket and the portrait outline.
-   Align the original face using the cutout's (-55,276) offset in the photo. */
-.print{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(80%,53cqw);aspect-ratio:1;pointer-events:none}
-.print::before{
- content:"";position:absolute;inset:0;background:url("afaaz-portrait.webp") center/contain no-repeat;
- clip-path:inset(38% 0 0)
-}
-.print img{
- position:absolute;left:calc(100% * 55 / 1254);top:calc(-100% * 276 / 1254);
- width:calc(100% * 1121 / 1254);height:calc(100% * 1403 / 1254);max-width:none;
- mask:url("afaaz-portrait.webp") 41.3534% 185.235% / 111.8644% auto no-repeat,
-      linear-gradient(black 55%,transparent 60%);
- mask-composite:intersect
-}
-.cover .bio,.cover .campus{color:var(--text)}
-.cover .index-links a{border-color:color-mix(in srgb,var(--text) 42%,transparent)}
-:root[data-theme=dark] .cover h1{filter:drop-shadow(0 2px 5px #10150755)}
+.print{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(80%,53cqw);aspect-ratio:1}
+.print img{width:100%;height:100%;object-fit:contain}
 @keyframes sign{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .bio,.index-links{position:absolute;bottom:12%;font-size:clamp(1rem,1.28cqw,1.32rem)}
 .bio{left:5%;width:21%;line-height:1.55;color:var(--body);text-wrap:pretty}
@@ -360,10 +336,10 @@ dialog[open]{animation:open .24s ease-out}
 .index-links a:hover{color:var(--accent);border-color:currentColor}
 .index-links a span{font-size:1.18em;line-height:1.3}
 @media(max-width:850px),(max-aspect-ratio:1/1){
- .spread{display:block;height:auto;padding:calc(16px + 21vw) 0 36px;text-align:center}
+ .spread{height:auto;padding:calc(16px + 21vw) 0 36px;text-align:center}
  .cover h1{top:16px;height:48vw}
  .print{position:relative;left:auto;transform:none;height:auto;width:min(88%,50svh);margin:0 auto}
- .print{mask-image:linear-gradient(black 88%,transparent)}
+ .print img{mask-image:linear-gradient(black 80%,transparent)}
 
  .bio,.index-links{position:static;margin:20px auto 0;width:min(86%,440px)}
  .index-links{display:flex;justify-content:center;gap:30px;margin-top:10px}
