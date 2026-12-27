@@ -27,7 +27,62 @@
     ring.style.display=dot.style.display='';
     stats();
   }
+  const endpoint='https://afaaz-ink-run-scores.md-afaaz-5646.chatgpt.site/scores';
+  const form=el('form'), board=el('board'), submit=form.querySelector('button');
+  let hits=[], revision=0;
+  async function scores(name){
+    const id=++revision;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),10000);
+    el('state').textContent=name?'Posting…':'Loading…';
+    if(name)submit.disabled=true;
+    try{
+      const res=await fetch(endpoint,{signal:controller.signal,...(name?{method:'POST',body:JSON.stringify({name,hits})}:{})});
+      const data=await res.json();
+      if(id!==revision)return;
+      if(!res.ok||!Array.isArray(data))throw new Error();
+      el('list').replaceChildren(...data.slice(0,10).map(row=>{
+        const li=document.createElement('li'),label=document.createElement('bdi'),points=document.createElement('strong');
+        label.textContent=row.label;
+        points.textContent=row.score;
+        li.append(label,points);
+        return li;
+      }));
+      el('state').textContent=data.length?'':'Be the first to post a score.';
+      if(name){
+        const rank=data.findIndex(r=>r.label.toLowerCase()===name.toLowerCase());
+        form.hidden=true;
+        el('notice').textContent=rank<0?'Outside the top 10 this time.':data[rank].score>score?'Your higher score stays at #'+(rank+1)+'.':'You ranked #'+(rank+1)+' all time!';
+      }
+    }catch{
+      if(id!==revision)return;
+      el('state').textContent=name?'Couldn’t post your score. Try again.':'Leaderboard unavailable. Reopen to retry.';
+    }finally{
+      clearTimeout(timeout);
+      if(id===revision)submit.disabled=false;
+    }
+  }
+  board.addEventListener('toggle',()=>{if(board.open&&!submit.disabled)scores()});
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(phase!=='done'||submit.disabled||form.hidden)return;
+    const name=el('name').value.normalize('NFC').trim();
+    if(!/^[\p{L}\p{N}][\p{L}\p{M}\p{N} _.-]{0,17}$/u.test(name)){
+      el('notice').textContent='Start with a letter or number. Use letters, numbers, spaces, dots, underscores or hyphens.';
+      return;
+    }
+    el('notice').textContent='';
+    board.open=true;
+    scores(name);
+  });
   function reset(){
+    revision++;
+    hits=[];
+    form.hidden=true;
+    submit.disabled=false;
+    board.open=false;
+    el('notice').textContent='';
+    modal.scrollTop=0;
     day=Math.floor(Date.now()/86400000);
     key='ink-run-'+day;
     best=0;
@@ -63,7 +118,7 @@
     const d=Math.hypot(goal.x-position.x,goal.y-position.y);
     const pts=d<=16?Math.round(100-Math.max(0,d-3)*5):0;
     tracks[round].setAttribute('class',pts?'hit':'miss');
-    score+=pts;
+    hits.push(pts);score+=pts;
     stats();
     el('msg').textContent=pts===100?'Perfect! +100':pts?'Hit! +'+pts:'Miss';
     el('action').textContent=pts?'+'+pts:'Just missed';
@@ -77,6 +132,9 @@
         try{localStorage.setItem(key,String(best))}catch{}
         stats();
         el('step').textContent='Final score';
+        form.hidden=false;
+        board.open=true;
+        board.querySelector('summary').scrollIntoView({block:'nearest'});
       }else{
         round++; prepare(); start();
       }
@@ -87,6 +145,7 @@
   launch.addEventListener('click',()=>{
     modal.showModal();reset();pad.focus({preventScroll:true});
   });
+  if(location.hash==='#ink')launch.click();
   pad.addEventListener('click',tap);
   pad.addEventListener('keydown',e=>{if(e.repeat)e.preventDefault()});
   modal.querySelector('.ink-close').onclick=()=>modal.close();

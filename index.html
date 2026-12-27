@@ -14,12 +14,12 @@
       if (localStorage.getItem('afaaz-theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ink1">
-  <script src="portfolio.js?v=ink1" defer></script>
-  <script src="cursor-grid.js?v=ink1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=ink2">
+  <script src="portfolio.js?v=ink2" defer></script>
+  <script src="cursor-grid.js?v=ink2" defer></script>
   <script src="effects.js?v=footer1" defer></script>
-  <script src="scenes.js?v=ink1" defer></script>
-  <script src="ink-run.js" defer></script>
+  <script src="scenes.js?v=ink2" defer></script>
+  <script src="ink-run.js?v=ink2" defer></script>
   <script src="target-cursor.js" defer></script>
 </head>
 <body>
@@ -53,6 +53,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="actions">
+        <button hidden class="glass" title="Play Ink Run" aria-label="Play Ink Run" id="play-ink" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8q4 0 5 6l1 7q0 4-5-1l-1-1H8l-1 1q-5 5-5 1l1-7q1-6 5-6ZM6 11h4M8 9v4m7-1h.1M18 10h.1"/></svg><span>Ink Run</span></button>
         <button class="icon-button theme glass" id="theme" aria-label="Switch to light mode">
           <svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg>
           <svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg>
@@ -83,7 +84,6 @@
         <div class="index-links">
           <a href="#work">View projects <span aria-hidden="true">↓</span></a>
           <a href="https://github.com/mohammedafaaz" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-          <button hidden id="play-ink" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8q4 0 5 6l1 7q0 4-5-1l-1-1H8l-1 1q-5 5-5 1l1-7q1-6 5-6ZM6 11h4M8 9v4m7-1h.1M18 10h.1"/></svg>Play Ink Run</button>
         </div>
       </div>
     </section>
@@ -99,6 +99,7 @@
         <li><svg viewBox="0 0 36 36" aria-hidden="true"><path fill-rule="evenodd" d="M16 1q2-2 4 0l15 15q2 2 0 4L20 35q-2 2-4 0L1 20q-2-2 0-4l10-10 4.5 4.5a3 3 0 0 0 1.4 3.9v8a2.8 2.8 0 1 0 2.3 0v-8l4.3 4.4a2.9 2.9 0 1 0 1.6-1.7l-4.3-4.3a3 3 0 0 0-3.7-4L12.6 4.4Z"/></svg>Git</li>
       </ul>
     </div>
+    <div class="scene particle-scene">
     <section class="wrap block work" id="work" aria-labelledby="work-heading">
       <div class="section-header">
         <h2 id="work-heading">Selected <mark>projects</mark></h2>
@@ -183,7 +184,6 @@
       </div>
       </details>
     </section>
-    <div class="scene particle-scene">
     <section class="wrap block paired" id="skills" aria-labelledby="skills-heading">
       <div>
         <h2 id="skills-heading"><mark>Skills</mark></h2>
@@ -302,6 +302,16 @@
         <span id="ink-action">Start round</span>
       </button>
       <div class="ink-bottom"><span id="ink-msg" role="status"></span><span id="ink-best"></span></div>
+      <form id="ink-form" hidden>
+        <label for="ink-name">Post your score with a public nickname</label>
+        <div><input id="ink-name" placeholder="Nickname" autocomplete="off" required maxlength="18"><button>Post score</button></div>
+      </form>
+      <div id="ink-notice" role="status"></div>
+      <details id="ink-board">
+        <summary>All-time top 10</summary>
+        <div id="ink-state" role="status"></div>
+        <ol id="ink-list"></ol>
+      </details>
     </div>
   </dialog>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d8ba88bef2e4422b1ccbaecf989813e"}'></script><!-- End Cloudflare Web Analytics -->

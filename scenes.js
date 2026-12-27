@@ -36,7 +36,7 @@ function fallback(host) {
   }
   host.addEventListener('pointerdown',ripple,{passive:true});
   const light=root.dataset.theme==='light';
-  const stars=Array.from({length:matchMedia("(pointer:coarse)").matches?125:200},()=>[Math.random(),Math.random(),Math.random()]);
+  const stars=Array.from({length:matchMedia("(pointer:coarse)").matches?180:280},()=>[Math.random(),Math.random(),Math.random()]);
   function paint(now) {
     if(!visible || document.hidden)return;
     if(!motion.matches) frame=requestAnimationFrame(paint);
@@ -346,7 +346,7 @@ const easeOut = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
 const wrap = (value, span) => ((value % span) + span) % span;
 
 const Particles = (container, canvas, {
-  particleCount = 200,
+  particleCount = 280,
   particleSpread = 10,
   speed = 0.1,
   particleColors = ['#ffffff'],

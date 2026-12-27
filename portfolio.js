@@ -284,7 +284,7 @@ function edgeMap(w,h) {
   ctx.putImageData(pixels,0,0);
   return canvas.toDataURL();
 }
-if (matchMedia('(pointer:fine)').matches && 'ResizeObserver' in window && 'SVGFEImageElement' in window &&
+if ('ResizeObserver' in window && 'SVGFEImageElement' in window &&
     CSS.supports('backdrop-filter','url("#refraction") blur(3px)')) {
   const ns='http://www.w3.org/2000/svg';
   const defs=document.createElementNS(ns,'svg');
