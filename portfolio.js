@@ -478,13 +478,17 @@ if ('IntersectionObserver' in window && 'SVGFEColorMatrixElement' in window) {
     running.delete(target);
   }
 
+  // Stay subscribed after completion. Only a full exit resets the reveal.
   const watcher = new IntersectionObserver(entries => {
+    if (motion.matches) return;
     let stagger = 0;
-    for (const {target, isIntersecting, intersectionRatio:entryRatio, boundingClientRect} of entries) {
-      if ((!isIntersecting || entryRatio < 0.1) && boundingClientRect.bottom > 0) continue;
-      watcher.unobserve(target);
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) {
+        finish(target);
+        target.style.opacity = '0';
+        continue;
+      }
       target.style.opacity = '';
-      if (!isIntersecting || motion.matches) continue;
       const effect = createMist(target);
       running.set(target, effect);
       const start = performance.now() + stagger++ * 100;
@@ -496,20 +500,17 @@ if ('IntersectionObserver' in window && 'SVGFEColorMatrixElement' in window) {
       }
       tick(performance.now());
     }
-  }, {threshold:0.1});
+  });
 
   const headings = document.querySelectorAll('.section-header h2,.paired h2 mark,.contact h2');
-  if (!motion.matches) {
+  function syncMist() {
+    watcher.disconnect();
     headings.forEach(el => {
-      el.style.opacity = '0';
-      watcher.observe(el);
+      finish(el);
+      el.style.opacity = motion.matches ? '' : '0';
+      if (!motion.matches) watcher.observe(el);
     });
-    motion.addEventListener('change', () => {
-      watcher.disconnect();
-      headings.forEach(el => {
-        el.style.opacity = '';
-        finish(el);
-      });
-    }, {once:true});
   }
+  motion.addEventListener('change', syncMist);
+  syncMist();
 }
