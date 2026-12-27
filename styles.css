@@ -583,3 +583,24 @@ html:has(.target-cursor) dialog[open]::backdrop{cursor:inherit}
   .experience-records li{gap:12px}
   .experience-logo{width:62px;height:62px;flex-basis:62px}
 }
+
+/* Interactive backgrounds and project lighting */
+.motion-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.cover .motion-field{mask-image:linear-gradient(#000 60%,transparent 79%)}
+.contact .motion-field{mask-image:linear-gradient(100deg,#0002 20%,#0005 48%,black 85%)}
+.file{isolation:isolate;--beam:106 187 255}
+:root[data-theme=light] .file{--beam:15 121 214}
+.file:before{
+ content:"";position:absolute;inset:-12px -6px;border-radius:22px;
+ z-index:-1;pointer-events:none;opacity:0;transition:opacity .28s;
+ background:radial-gradient(240px circle at var(--sx,50%) var(--sy,40%),rgb(var(--beam)/.22),transparent 95%);
+ box-shadow:inset 0 0 0 1px rgb(var(--beam)/.18)
+}
+.file:focus-within:before,.file:active:before{opacity:1}
+@media(hover:hover){.file:hover:before{opacity:1}}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+ .cover .motion-field{height:min(100%,calc(var(--bar) + 24vw + min(89vw,47svh,480px)));mask-image:linear-gradient(#000 72%,transparent 95%)}
+ .contact .motion-field{opacity:.68}
+}
+@media(prefers-reduced-motion:reduce){.file:before{transition:none}}
+@media print{.motion-field{display:none}}
