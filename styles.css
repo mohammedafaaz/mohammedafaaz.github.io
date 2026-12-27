@@ -584,23 +584,45 @@ html:has(.target-cursor) dialog[open]::backdrop{cursor:inherit}
   .experience-logo{width:62px;height:62px;flex-basis:62px}
 }
 
-/* Interactive backgrounds and project lighting */
-.motion-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-.cover .motion-field{mask-image:linear-gradient(#000 60%,transparent 79%)}
-.contact .motion-field{mask-image:linear-gradient(100deg,#0002 20%,#0005 48%,black 85%)}
-.file{isolation:isolate;--beam:106 187 255}
-:root[data-theme=light] .file{--beam:15 121 214}
-.file:before{
- content:"";position:absolute;inset:-12px -6px;border-radius:22px;
- z-index:-1;pointer-events:none;opacity:0;transition:opacity .28s;
- background:radial-gradient(240px circle at var(--sx,50%) var(--sy,40%),rgb(var(--beam)/.22),transparent 95%);
- box-shadow:inset 0 0 0 1px rgb(var(--beam)/.18)
+/* Screen print. Keep the photograph and signature on their original planes. */
+.plates{position:absolute;inset:0;pointer-events:none;mask-image:linear-gradient(black 45%,transparent 82%)}
+.plates canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.93;
+ transform:translate(calc(-22% + var(--pull,0%)),calc(6% + var(--lift,0%))) rotate(-9deg)}
+.plates canvas+canvas{opacity:.68;transform:translate(calc(22% + var(--pull,0%)),calc(6% - var(--lift,0%))) rotate(9deg)}
+.print img{position:relative}
+:root[data-theme=light] .plates canvas{filter:brightness(.68) saturate(1.6)}
+@media(prefers-reduced-motion:no-preference){
+ .plates canvas{transition:transform .52s cubic-bezier(.19,1,.22,1);animation:print-in 1.3s cubic-bezier(.2,.75,.15,1) backwards}
+ .plates canvas+canvas{animation-delay:.12s;transition-duration:.8s}
+ @keyframes print-in{from{transform:none;opacity:0}}
 }
-.file:focus-within:before,.file:active:before{opacity:1}
-@media(hover:hover){.file:hover:before{opacity:1}}
-@media(max-width:850px),(max-aspect-ratio:1/1){
- .cover .motion-field{height:min(100%,calc(var(--bar) + 24vw + min(89vw,47svh,480px)));mask-image:linear-gradient(#000 72%,transparent 95%)}
- .contact .motion-field{opacity:.68}
+@media(min-width:851px) and (min-aspect-ratio:1/1){
+ .plates{mask-image:linear-gradient(black 36%,transparent 69%)}
+ .bio,.index-links{text-shadow:0 1px 5px var(--page)}
 }
-@media(prefers-reduced-motion:reduce){.file:before{transition:none}}
-@media print{.motion-field{display:none}}
+
+/* Numbered physical files with sliding index slips */
+.file .finder:before,.file .finder:after,.file .sheet{background:#c89d62;box-shadow:none}
+.file .sheet:before,.file .sheet:after{background:#fff8e5;box-shadow:0 -2px 5px #27140833}
+.file .sheet:after{
+ content:attr(data-label);text-align:left;padding:5% 7%;box-sizing:border-box;
+ color:#3f3224;font:400 clamp(10px,1vw,14px)/1 var(--mono);letter-spacing:.04em;
+ background:repeating-linear-gradient(transparent 0 18%,#6b604533 18% 19%),#fff8e5
+}
+.file .front{background:linear-gradient(155deg,#f2d498,#d8ad6b);box-shadow:inset 0 2px #ffebc4,0 -3px 8px #33170422}
+.file:nth-child(even) .front{background:linear-gradient(155deg,#ff8857,#d94821);box-shadow:inset 0 2px #ffb290,0 -3px 8px #33170422}
+.file:nth-child(even) .finder:before,.file:nth-child(even) .finder:after,.file:nth-child(even) .sheet{background:#b44422}
+.file .front:before{inset:0;width:auto;height:auto;transform:none;background:url(grain.svg);opacity:.22;border:0;border-radius:0}
+.file .front svg{stroke:#241a12;filter:none;opacity:.86;width:27%}
+.file .front .serial{position:absolute;left:7%;bottom:8%;font:400 clamp(10px,1vw,14px)/1 var(--mono);color:#241a12}
+.file .front .serial:after{content:"";display:inline-block;width:2.6em;height:.75em;margin-left:.5em;background:repeating-linear-gradient(90deg,#241a12 0 1px,transparent 1px 3px,#241a12 3px 5px,transparent 5px 6px)}
+@media(prefers-reduced-motion:no-preference){
+ .file button:is(:hover,:focus-visible) .sheet:after{transform:translateY(-32%) rotate(5deg)}
+ .file button:is(:hover,:focus-visible) .front{transform:perspective(500px) rotateX(-27deg) scaleY(.86)}
+}
+.contact h2 mark{position:relative}
+.ink-loop{position:absolute;width:119%;height:140%;left:-9%;top:-20%;pointer-events:none;overflow:visible;fill:none;stroke:#f45b2d;stroke-width:3.6;stroke-linecap:round;transform:rotate(-5deg)}
+@media(prefers-reduced-motion:no-preference){
+ .ink-loop path{stroke-dasharray:1;stroke-dashoffset:1}
+ .signed .ink-loop path{stroke-dashoffset:0;transition:stroke-dashoffset .88s .65s ease-in-out}
+}
