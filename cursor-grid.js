@@ -213,19 +213,19 @@ const settings = {
   cellSize:50, radius:140, falloff:'smooth', highlight:'area', holdTime:400,
   fadeDuration:800, lineWidth:1, maxOpacity:1, fillOpacity:.06, gridOpacity:.08,
   gridStyle:STYLES.lines, cellRadius:0, cellGap:0, spotlight:.6, clickPulse:true,
-  pulseSpeed:600, ambient:0, edgeFade:.2, intro:true, dpr:Math.min(devicePixelRatio,1.5)
+  pulseSpeed:600, ambient:0, edgeFade:.2, intro:true, dpr:matchMedia('(pointer:coarse)').matches?1:Math.min(devicePixelRatio,1.5)
 };
 function theme() {
   settings.color = settings.gridColor = document.documentElement.dataset.theme === 'light' ? '#18181b' : '#ffffff';
 }
 theme();
-    const gl = canvas?.getContext('webgl2', {
+    const gl = !matchMedia('(pointer:coarse)').matches ? canvas?.getContext('webgl2', {
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
       stencil: false
-    });
+    }) : null;
     const shader = gl && link(gl);
     const ctx = gl ? null : canvas.getContext('2d');
     if (!shader && !ctx) return;
@@ -496,6 +496,7 @@ theme();
     };
 
     const onPointerDown = event => {
+      if (event.target.closest('button,a,dialog')) return;
       const s = settings;
       const { x, y, inside } = locate(event);
       if (!inside || !s.clickPulse || reduce) return;

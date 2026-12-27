@@ -14,11 +14,12 @@
       if (localStorage.getItem('afaaz-theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=scenes1">
-  <script src="portfolio.js?v=mist-replay-2" defer></script>
-  <script src="cursor-grid.js?v=home1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=ink1">
+  <script src="portfolio.js?v=ink1" defer></script>
+  <script src="cursor-grid.js?v=ink1" defer></script>
   <script src="effects.js?v=footer1" defer></script>
-  <script src="scenes.js" defer></script>
+  <script src="scenes.js?v=ink1" defer></script>
+  <script src="ink-run.js" defer></script>
   <script src="target-cursor.js" defer></script>
 </head>
 <body>
@@ -82,6 +83,7 @@
         <div class="index-links">
           <a href="#work">View projects <span aria-hidden="true">↓</span></a>
           <a href="https://github.com/mohammedafaaz" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          <button hidden id="play-ink" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8q4 0 5 6l1 7q0 4-5-1l-1-1H8l-1 1q-5 5-5 1l1-7q1-6 5-6ZM6 11h4M8 9v4m7-1h.1M18 10h.1"/></svg>Play Ink Run</button>
         </div>
       </div>
     </section>
@@ -97,7 +99,6 @@
         <li><svg viewBox="0 0 36 36" aria-hidden="true"><path fill-rule="evenodd" d="M16 1q2-2 4 0l15 15q2 2 0 4L20 35q-2 2-4 0L1 20q-2-2 0-4l10-10 4.5 4.5a3 3 0 0 0 1.4 3.9v8a2.8 2.8 0 1 0 2.3 0v-8l4.3 4.4a2.9 2.9 0 1 0 1.6-1.7l-4.3-4.3a3 3 0 0 0-3.7-4L12.6 4.4Z"/></svg>Git</li>
       </ul>
     </div>
-    <div class="scene ascii-scene">
     <section class="wrap block work" id="work" aria-labelledby="work-heading">
       <div class="section-header">
         <h2 id="work-heading">Selected <mark>projects</mark></h2>
@@ -182,7 +183,6 @@
       </div>
       </details>
     </section>
-    </div>
     <div class="scene particle-scene">
     <section class="wrap block paired" id="skills" aria-labelledby="skills-heading">
       <div>
@@ -284,6 +284,24 @@
         </div>
         <a class="button primary" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
       </div>
+    </div>
+  </dialog>
+  <dialog id="ink" aria-labelledby="ink-title">
+    <div class="ink-inner">
+      <button class="ink-close" aria-label="Close game">×</button>
+      <div class="ink-kicker">DAILY CHALLENGE</div>
+      <h2 id="ink-title">Ink Run</h2>
+      <p id="ink-help">Tap when the white dot enters the green ring. Five strokes. Aim for 500.</p>
+      <div class="ink-stats"><span id="ink-step"></span><span id="ink-score"></span></div>
+      <button id="ink-pad" aria-describedby="ink-help">
+        <svg viewBox="-12 -12 324 172" aria-hidden="true">
+          <g class="ink-paths" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+          <circle class="ink-ring" r="16" fill="#c1ff6322" stroke="#c1ff63" stroke-width="2"/>
+          <circle class="ink-dot" r="5" fill="white" stroke="#101311" stroke-width="1.5"/>
+        </svg>
+        <span id="ink-action">Start round</span>
+      </button>
+      <div class="ink-bottom"><span id="ink-msg" role="status"></span><span id="ink-best"></span></div>
     </div>
   </dialog>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d8ba88bef2e4422b1ccbaecf989813e"}'></script><!-- End Cloudflare Web Analytics -->

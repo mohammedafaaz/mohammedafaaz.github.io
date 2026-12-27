@@ -284,7 +284,7 @@ function edgeMap(w,h) {
   ctx.putImageData(pixels,0,0);
   return canvas.toDataURL();
 }
-if ('ResizeObserver' in window && 'SVGFEImageElement' in window &&
+if (matchMedia('(pointer:fine)').matches && 'ResizeObserver' in window && 'SVGFEImageElement' in window &&
     CSS.supports('backdrop-filter','url("#refraction") blur(3px)')) {
   const ns='http://www.w3.org/2000/svg';
   const defs=document.createElementNS(ns,'svg');
@@ -489,6 +489,16 @@ if ('IntersectionObserver' in window && 'SVGFEColorMatrixElement' in window) {
         continue;
       }
       target.style.opacity = '';
+      // Composite a short soft reveal on phones without recomputing SVG noise.
+      if (matchMedia('(pointer:coarse)').matches && target.animate) {
+        const animation = target.animate([
+          {opacity:0,filter:'blur(5px)',transform:'translateY(7px)'},
+          {opacity:1,filter:'blur(0px)',transform:'translateY(0)'}
+        ], {duration:720,delay:stagger++*75,easing:'cubic-bezier(.22,.7,.2,1)',fill:'backwards'});
+        running.set(target,{remove:()=>animation.cancel()});
+        animation.onfinish=()=>running.delete(target);
+        continue;
+      }
       const effect = createMist(target);
       running.set(target, effect);
       const start = performance.now() + stagger++ * 100;
