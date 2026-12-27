@@ -14,9 +14,9 @@
       if (localStorage.getItem('afaaz-theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch (_) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=studio1">
+  <link rel="stylesheet" href="styles.css?v=dots2">
   <script src="portfolio.js?v=mist-replay-2" defer></script>
-  <script src="effects.js?v=studio1" defer></script>
+  <script src="effects.js?v=dots2" defer></script>
   <script src="target-cursor.js" defer></script>
 </head>
 <body>
@@ -100,17 +100,24 @@
         <h2 id="work-heading">Selected <mark>projects</mark></h2>
         <a class="text-link" href="https://github.com/mohammedafaaz?tab=repositories" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>All repositories</a>
       </div>
+      <p class="folder-hint">Click on the folder to view details.</p>
       <div class="project-grid">
         <article class="file">
           <h3><button data-project="shield" aria-label="Open SHIELD project details">
-            <span class="preview" aria-hidden="true"><span class="redact">1234 5678 8910</span></span>
+            <span class="finder" aria-hidden="true">
+              <span class="sheet"></span>
+              <span class="front"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg></span>
+            </span>
             <span class="filename">SHIELD</span>
           </button></h3>
           <p>Spring Boot · React · CRF · SQLite</p>
         </article>
         <article class="file">
           <h3><button data-project="road" aria-label="Open Pothole detection &amp; reporting project details">
-            <span class="preview" aria-hidden="true"><span class="sweep"></span></span>
+            <span class="finder" aria-hidden="true">
+              <span class="sheet"></span>
+              <span class="front"><svg viewBox="0 0 24 24"><path d="M8 3 3 21m13-18 5 18M12 4v3m0 4v3m0 4v3"/></svg></span>
+            </span>
             <span class="filename">Pothole detection &amp; reporting</span>
           </button></h3>
           <p>YOLOv8 · Python · Flask · React</p>

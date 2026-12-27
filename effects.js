@@ -1,4 +1,4 @@
-// React Bits-inspired contact dot field
+// React Bits-inspired hero and contact dot fields
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
@@ -80,9 +80,6 @@
       if(name!=='pointerup'||e.pointerType==='touch') active=false;
     });
   }
+  field('.cover');
   field('.contact');
-  const observer = new IntersectionObserver(entries=>{
-    for (const entry of entries) entry.target.classList.toggle('show-preview',entry.isIntersecting);
-  },{threshold:.35});
-  document.querySelectorAll('.preview').forEach(el=>observer.observe(el));
 })();

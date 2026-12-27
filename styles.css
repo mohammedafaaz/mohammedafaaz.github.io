@@ -584,45 +584,11 @@ html:has(.target-cursor) dialog[open]::backdrop{cursor:inherit}
   .experience-logo{width:62px;height:62px;flex-basis:62px}
 }
 
-/* Footer dot field */
+/* Hero and footer dot fields */
 .motion-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-.contact .motion-field{mask-image:linear-gradient(100deg,#0002 20%,#0005 48%,black 85%)}
-@media(max-width:850px),(max-aspect-ratio:1/1){.contact .motion-field{opacity:.68}}
+.motion-field{mask-image:linear-gradient(100deg,#0002 20%,#0005 48%,black 85%)}
+@media(max-width:850px),(max-aspect-ratio:1/1){.motion-field{opacity:.68}}
 @media print{.motion-field{display:none}}
 
-/* Studio light behind the autograph */
-.cover::after{
- content:"";position:absolute;inset:-15%;z-index:-1;pointer-events:none;
- background:linear-gradient(117deg,transparent 33%,#ffefd30c 40%,#fff5db22 46%,transparent 47% 49%,#f9e5c610 50%,transparent 58%);
- mask-image:linear-gradient(black 12%,transparent 84%)
-}
-:root[data-theme=light] .cover::after{background:linear-gradient(117deg,transparent 33%,#90754c22 46%,transparent 47% 49%,#69543410 50%,transparent 58%)}
-@keyframes studio{from{transform:translateX(-12%) skewX(4deg)}to{transform:translateX(13%) skewX(-6deg)}}
-
-/* Project demonstrations */
-.work>.project-grid .file{text-align:left}
-.work>.project-grid button{align-items:flex-start}
-.work>.project-grid .filename{padding:0;width:100%;display:flex;justify-content:space-between;gap:.5em}
-.work>.project-grid .filename::after{content:"↗";color:var(--muted)}
-.preview{width:100%;position:relative;display:block;aspect-ratio:2;overflow:hidden;border-radius:14px;margin-bottom:19px;background:#111;isolation:isolate}
-.preview::before{content:"";position:absolute;inset:0;background:center/cover url(shield-cover.webp);z-index:-1}
-[data-project=road] .preview::before{background:center top/100% auto url(project-covers.webp)}
-.redact{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);font:400 clamp(12px,1.05vw,16px)/1 var(--mono);background:#181816;color:white;letter-spacing:.12em;padding:.65em .95em;border:1px solid #fff5;border-radius:5px;white-space:pre}
-.redact::after{content:"•••• •••• 8910";position:absolute;inset:0;padding:inherit;color:#141413;background:#e1d3ba}
-.sweep{position:absolute;inset:0;background:linear-gradient(90deg,transparent 36%,#deff0044 49.6%,#eaff69 50%,transparent 50.4%);transform:translateX(55%)}
-@keyframes mask-data{0%,22%{clip-path:inset(0 100% 0 0)}85%,100%{clip-path:inset(0)}}
-@keyframes detect{from{transform:translateX(-55%)}to{transform:translateX(55%)}}
-@media(prefers-reduced-motion:no-preference){
- .cover::after{animation:studio 13s ease-in-out infinite alternate}
- .show-preview .redact::after{animation:mask-data 1.8s .18s backwards}
- .show-preview .sweep{animation:detect 1.65s .18s ease-in-out backwards}
- .preview::before{transition:transform .65s ease}
- button:is(:hover,:focus-visible) .preview::before{transform:scale(1.05)}
- button:is(:hover,:focus-visible) .redact::after{animation:mask-data 2.6s infinite}
- button:is(:hover,:focus-visible) .sweep{animation:detect 2.4s infinite}
-}
-@media(max-width:680px){
- .work>.project-grid{grid-template-columns:1fr;row-gap:32px}
- .work>.project-grid .filename{font-size:1.3rem}
- .preview{margin-bottom:12px}
-}
+.work .section-header{margin-bottom:10px}
+.folder-hint{font-size:.9rem;color:var(--body);margin-bottom:clamp(18px,2vw,32px)}
