@@ -340,13 +340,13 @@ dialog[open]{animation:open .24s ease-out}
 .print{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(80%,53cqw);aspect-ratio:1;pointer-events:none}
 .print::before{
  content:"";position:absolute;inset:0;background:url("afaaz-portrait.webp") center/contain no-repeat;
- clip-path:inset(50% 0 0)
+ clip-path:inset(38% 0 0)
 }
 .print img{
  position:absolute;left:calc(100% * 55 / 1254);top:calc(-100% * 276 / 1254);
  width:calc(100% * 1121 / 1254);height:calc(100% * 1403 / 1254);max-width:none;
  mask:url("afaaz-portrait.webp") 41.3534% 185.235% / 111.8644% auto no-repeat,
-      linear-gradient(black 66%,transparent 73%);
+      linear-gradient(black 55%,transparent 60%);
  mask-composite:intersect
 }
 .cover .bio,.cover .campus{color:var(--text)}
