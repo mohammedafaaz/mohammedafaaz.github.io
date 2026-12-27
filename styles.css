@@ -584,45 +584,45 @@ html:has(.target-cursor) dialog[open]::backdrop{cursor:inherit}
   .experience-logo{width:62px;height:62px;flex-basis:62px}
 }
 
-/* Screen print. Keep the photograph and signature on their original planes. */
-.plates{position:absolute;inset:0;pointer-events:none;mask-image:linear-gradient(black 45%,transparent 82%)}
-.plates canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.93;
- transform:translate(calc(-22% + var(--pull,0%)),calc(6% + var(--lift,0%))) rotate(-9deg)}
-.plates canvas+canvas{opacity:.68;transform:translate(calc(22% + var(--pull,0%)),calc(6% - var(--lift,0%))) rotate(9deg)}
-.print img{position:relative}
-:root[data-theme=light] .plates canvas{filter:brightness(.68) saturate(1.6)}
-@media(prefers-reduced-motion:no-preference){
- .plates canvas{transition:transform .52s cubic-bezier(.19,1,.22,1);animation:print-in 1.3s cubic-bezier(.2,.75,.15,1) backwards}
- .plates canvas+canvas{animation-delay:.12s;transition-duration:.8s}
- @keyframes print-in{from{transform:none;opacity:0}}
-}
-@media(min-width:851px) and (min-aspect-ratio:1/1){
- .plates{mask-image:linear-gradient(black 36%,transparent 69%)}
- .bio,.index-links{text-shadow:0 1px 5px var(--page)}
-}
+/* Footer dot field */
+.motion-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.contact .motion-field{mask-image:linear-gradient(100deg,#0002 20%,#0005 48%,black 85%)}
+@media(max-width:850px),(max-aspect-ratio:1/1){.contact .motion-field{opacity:.68}}
+@media print{.motion-field{display:none}}
 
-/* Numbered physical files with sliding index slips */
-.file .finder:before,.file .finder:after,.file .sheet{background:#c89d62;box-shadow:none}
-.file .sheet:before,.file .sheet:after{background:#fff8e5;box-shadow:0 -2px 5px #27140833}
-.file .sheet:after{
- content:attr(data-label);text-align:left;padding:5% 7%;box-sizing:border-box;
- color:#3f3224;font:400 clamp(10px,1vw,14px)/1 var(--mono);letter-spacing:.04em;
- background:repeating-linear-gradient(transparent 0 18%,#6b604533 18% 19%),#fff8e5
+/* Studio light behind the autograph */
+.cover::after{
+ content:"";position:absolute;inset:-15%;z-index:-1;pointer-events:none;
+ background:linear-gradient(117deg,transparent 33%,#ffefd30c 40%,#fff5db22 46%,transparent 47% 49%,#f9e5c610 50%,transparent 58%);
+ mask-image:linear-gradient(black 12%,transparent 84%)
 }
-.file .front{background:linear-gradient(155deg,#f2d498,#d8ad6b);box-shadow:inset 0 2px #ffebc4,0 -3px 8px #33170422}
-.file:nth-child(even) .front{background:linear-gradient(155deg,#ff8857,#d94821);box-shadow:inset 0 2px #ffb290,0 -3px 8px #33170422}
-.file:nth-child(even) .finder:before,.file:nth-child(even) .finder:after,.file:nth-child(even) .sheet{background:#b44422}
-.file .front:before{inset:0;width:auto;height:auto;transform:none;background:url(grain.svg);opacity:.22;border:0;border-radius:0}
-.file .front svg{stroke:#241a12;filter:none;opacity:.86;width:27%}
-.file .front .serial{position:absolute;left:7%;bottom:8%;font:400 clamp(10px,1vw,14px)/1 var(--mono);color:#241a12}
-.file .front .serial:after{content:"";display:inline-block;width:2.6em;height:.75em;margin-left:.5em;background:repeating-linear-gradient(90deg,#241a12 0 1px,transparent 1px 3px,#241a12 3px 5px,transparent 5px 6px)}
+:root[data-theme=light] .cover::after{background:linear-gradient(117deg,transparent 33%,#90754c22 46%,transparent 47% 49%,#69543410 50%,transparent 58%)}
+@keyframes studio{from{transform:translateX(-12%) skewX(4deg)}to{transform:translateX(13%) skewX(-6deg)}}
+
+/* Project demonstrations */
+.work>.project-grid .file{text-align:left}
+.work>.project-grid button{align-items:flex-start}
+.work>.project-grid .filename{padding:0;width:100%;display:flex;justify-content:space-between;gap:.5em}
+.work>.project-grid .filename::after{content:"↗";color:var(--muted)}
+.preview{width:100%;position:relative;display:block;aspect-ratio:2;overflow:hidden;border-radius:14px;margin-bottom:19px;background:#111;isolation:isolate}
+.preview::before{content:"";position:absolute;inset:0;background:center/cover url(shield-cover.webp);z-index:-1}
+[data-project=road] .preview::before{background:center top/100% auto url(project-covers.webp)}
+.redact{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);font:400 clamp(12px,1.05vw,16px)/1 var(--mono);background:#181816;color:white;letter-spacing:.12em;padding:.65em .95em;border:1px solid #fff5;border-radius:5px;white-space:pre}
+.redact::after{content:"•••• •••• 8910";position:absolute;inset:0;padding:inherit;color:#141413;background:#e1d3ba}
+.sweep{position:absolute;inset:0;background:linear-gradient(90deg,transparent 36%,#deff0044 49.6%,#eaff69 50%,transparent 50.4%);transform:translateX(55%)}
+@keyframes mask-data{0%,22%{clip-path:inset(0 100% 0 0)}85%,100%{clip-path:inset(0)}}
+@keyframes detect{from{transform:translateX(-55%)}to{transform:translateX(55%)}}
 @media(prefers-reduced-motion:no-preference){
- .file button:is(:hover,:focus-visible) .sheet:after{transform:translateY(-32%) rotate(5deg)}
- .file button:is(:hover,:focus-visible) .front{transform:perspective(500px) rotateX(-27deg) scaleY(.86)}
+ .cover::after{animation:studio 13s ease-in-out infinite alternate}
+ .show-preview .redact::after{animation:mask-data 1.8s .18s backwards}
+ .show-preview .sweep{animation:detect 1.65s .18s ease-in-out backwards}
+ .preview::before{transition:transform .65s ease}
+ button:is(:hover,:focus-visible) .preview::before{transform:scale(1.05)}
+ button:is(:hover,:focus-visible) .redact::after{animation:mask-data 2.6s infinite}
+ button:is(:hover,:focus-visible) .sweep{animation:detect 2.4s infinite}
 }
-.contact h2 mark{position:relative}
-.ink-loop{position:absolute;width:119%;height:140%;left:-9%;top:-20%;pointer-events:none;overflow:visible;fill:none;stroke:#f45b2d;stroke-width:3.6;stroke-linecap:round;transform:rotate(-5deg)}
-@media(prefers-reduced-motion:no-preference){
- .ink-loop path{stroke-dasharray:1;stroke-dashoffset:1}
- .signed .ink-loop path{stroke-dashoffset:0;transition:stroke-dashoffset .88s .65s ease-in-out}
+@media(max-width:680px){
+ .work>.project-grid{grid-template-columns:1fr;row-gap:32px}
+ .work>.project-grid .filename{font-size:1.3rem}
+ .preview{margin-bottom:12px}
 }
