@@ -584,7 +584,7 @@ html:has(.target-cursor) dialog[open]::backdrop{cursor:inherit}
   .experience-logo{width:62px;height:62px;flex-basis:62px}
 }
 
-/* Hero and footer dot fields */
+/* Footer dot field */
 .motion-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 .motion-field{mask-image:linear-gradient(100deg,#0002 20%,#0005 48%,black 85%)}
 @media(max-width:850px),(max-aspect-ratio:1/1){.motion-field{opacity:.68}}
@@ -602,6 +602,13 @@ html:has(.target-cursor) dialog[open]::backdrop{cursor:inherit}
  .cover .bio{position:relative;inset:auto;margin-top:0;padding-top:14px}
  .cover .bio::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;height:1px;background:var(--rule)}
 }
-.work{position:relative;isolation:isolate}
+.scene{position:relative;isolation:isolate}
+.scene>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.ascii-scene>canvas{opacity:.61;mask-image:linear-gradient(transparent,#0007 18%,black 40% 65%,#0005 83%,transparent)}
+.particle-scene>canvas{opacity:.54;mask-image:linear-gradient(transparent,black 9% 91%,transparent)}
+.particle-scene #skills{border-top:1px solid var(--rule)}
+:root[data-theme=light] .ascii-scene>canvas{opacity:.45}
+@media(max-width:680px){.ascii-scene>canvas{opacity:.42}.particle-scene>canvas{opacity:.36}}
+@media print{.scene>canvas{display:none}}
 .cursor-grid__canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;z-index:-1}
 @media print{.cursor-grid__canvas{display:none}}

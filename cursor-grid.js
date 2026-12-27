@@ -1,6 +1,6 @@
 // React Bits CursorGrid, adapted for a static page with a Canvas 2D fallback.
 (() => {
-const container = document.querySelector('.work');
+const container = document.querySelector('.cover');
 if (!container || !window.IntersectionObserver || !window.ResizeObserver) return;
 const canvas = document.createElement('canvas');
 canvas.className = 'cursor-grid__canvas';

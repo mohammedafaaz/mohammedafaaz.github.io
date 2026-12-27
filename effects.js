@@ -1,4 +1,4 @@
-// React Bits-inspired hero and contact dot fields
+// React Bits-inspired contact dot fields
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
@@ -80,6 +80,5 @@
       if(name!=='pointerup'||e.pointerType==='touch') active=false;
     });
   }
-  field('.cover');
   field('.contact');
 })();
