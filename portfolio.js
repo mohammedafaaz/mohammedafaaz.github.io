@@ -17,10 +17,10 @@ else {
 const projects = {
   shield: {
     title: 'SHIELD',
-    category: 'Full-stack development · Data privacy & security',
-    summary: 'A full-stack data privacy and compliance platform designed to support sensitive data sanitization, controlled disclosures and auditable data governance workflows. The implemented application includes a React frontend and a Spring Boot backend.',
-    insight: '',
-    stack: ['Java', 'Spring Boot', 'React', 'SQLite', 'REST APIs']
+    category: 'Backend development · Clinical data privacy',
+    summary: 'Mehnaaz Parveen M and I built a Spring Boot API that removes personal details from synthetic clinical records while preserving information like diagnoses. It uses a trained CRF model to detect identifiers and assigns a shared pseudonym to records linked to the same patient.',
+    insight: 'The API checks each batch before download. On the practice set, none of the 3,230 annotated identifiers remained visible, and all 4,855 clinical details checked were preserved.',
+    stack: ['Java 21', 'Spring Boot', 'Spring Security', 'Spring Data JPA', 'H2', 'CRF', 'REST API']
   },
   road: {
     title: 'Pothole detection & reporting',

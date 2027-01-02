@@ -15,7 +15,7 @@
     } catch (_) {}
   </script>
   <link rel="stylesheet" href="styles.css?v=classic1">
-  <script src="portfolio.js?v=ink2" defer></script>
+  <script src="portfolio.js?v=shield3" defer></script>
   <script src="effects.js?v=footer1" defer></script>
   <script src="scenes.js?v=ink2" defer></script>
   <script src="ink-run.js?v=ink2" defer></script>
@@ -114,7 +114,7 @@
             </span>
             <span class="filename">SHIELD</span>
           </button></h3>
-          <p>Spring Boot · React · CRF · SQLite</p>
+          <p>Java 21 · Spring Boot · CRF · H2</p>
         </article>
         <article class="file">
           <h3><button data-project="road" aria-label="Open Pothole detection &amp; reporting project details">
@@ -267,18 +267,18 @@
         <div class="tags"></div>
         <div class="sample" hidden>
           <section class="metrics">
-            <div class="model"><strong>CRF model — Version 2.1.0</strong><span><b>98.59%</b> Holdout F1-score</span></div>
+            <div class="model"><strong>Synthetic practice set</strong><span><b>200</b> files processed</span></div>
             <dl>
-              <div><dt>Training</dt><dd>3,600</dd></div>
-              <div><dt>Validation</dt><dd>720</dd></div>
-              <div><dt>Test</dt><dd>720</dd></div>
-              <div><dt>Holdout</dt><dd>720</dd></div>
+              <div><dt>Sanitized</dt><dd>193</dd></div>
+              <div><dt>Quarantined</dt><dd>7</dd></div>
+              <div><dt>Link precision</dt><dd>100%</dd></div>
+              <div><dt>Link recall</dt><dd>88%</dd></div>
             </dl>
           </section>
-          <h3>Sample data transformation</h3>
+          <h3>Synthetic patient record</h3>
           <div class="compare">
-            <section><strong>Before sanitization</strong>Account: 12345678910<br>Phone: 9876543210</section>
-            <section><strong>After sanitization</strong>Account: •••• ••• 8910<br>Phone: ••••• •••10</section>
+            <section><strong>Before sanitization</strong>Alice Example<br>Age 42<br>Asthma</section>
+            <section><strong>After sanitization</strong>[REDACTED]<br>Age 0–79<br>Asthma</section>
           </div>
         </div>
         <a class="button primary" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>View on GitHub</a>
