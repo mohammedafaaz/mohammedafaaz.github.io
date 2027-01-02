@@ -24,12 +24,12 @@ const projects = {
     repo: 'SHIELD'
   },
   road: {
-    title: 'Pothole detection & reporting',
-    category: 'Computer vision',
-    summary: 'I built a Flask API that uses YOLOv8 to find potholes and roadside waste in photos. Each report pairs the severity of the problem with its GPS coordinates.',
-    insight: 'The project earned second runner-up at BITM’s internal SIH hackathon and in its domain at IGNITRON CodeRush in 2025.',
-    stack: ['Python', 'YOLOv8', 'Flask', 'REST API'],
-    repo: 'AI-Pothole-Detector-and-Reporter-WebApp'
+    title: 'AI-Based Civic Issue Reporting Platform',
+    category: 'Computer vision · Civic technology',
+    summary: 'Residents submit a photo and GPS location to report potholes or garbage. I built a Flask API that uses YOLOv8 to detect issues and estimate severity from bounding boxes. Municipal staff can review reports and update their status, while residents track progress through resolution.',
+    insight: 'The original detector achieved 92% detection accuracy on 826 images. The project earned second runner-up at BITM’s internal SIH hackathon and in its domain at IGNITRON CodeRush in 2025.',
+    stack: ['Python', 'YOLOv8', 'OpenCV', 'Flask', 'React', 'TypeScript'],
+    repo: 'AI-BASED-CIVIC-ISSUE-REPORTING-PLATFORM'
   },
   cells: {
     title: 'Malaria cell detection',
